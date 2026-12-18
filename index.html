@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Chouhan Tea Stall - स्टॉक मैनेजर (Offline)</title>
+    <!-- 100% Offline: Koi external internet link nahi hai -->
+    <style>
+        :root {
+            --tea-50: #fffbeb;
+            --tea-100: #fef3c7;
+            --tea-200: #fde68a;
+            --tea-600: #d97706;
+            --tea-700: #b45309;
+            --tea-800: #92400e;
+            --tea-900: #78350f;
+            --emerald-50: #ecfdf5;
+            --emerald-100: #d1fae5;
+            --emerald-600: #059669;
+            --emerald-700: #047857;
+            --emerald-800: #065f46;
+            --teal-50: #f0fdfa;
+            --teal-100: #ccfbf1;
+            --teal-600: #0d9488;
+            --teal-700: #0f766e;
+            --teal-800: #115e59;
+            --rose-50: #fff1f2;
+            --rose-100: #ffe4e6;
+            --rose-200: #fecdd3;
+            --rose-500: #f43f5e;
+            --rose-600: #e11d48;
+            --rose-700: #be123c;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-300: #cbd5e1;
+            --slate-400: #94a3b8;
+            --slate-500: #64748b;
+            --slate-600: #475569;
+            --slate-700: #334155;
+            --slate-800: #1e293b;
+            --slate-900: #0f172a;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+            background-color: var(--slate-50);
+            color: var(--slate-800);
+            padding-bottom: 96px;
+            line-height: 1.4;
+        }
+        button, input, select {
+            font-family: inherit;
+        }
+        .hidden { display: none !important; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .items-end { align-items: flex-end; }
+        .items-baseline { align-items: baseline; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .flex-1 { flex: 1; }
+        .shrink-0 { flex-shrink: 0; }
+        .block { display: block; }
+        .grid { display: grid; }
+        .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+        .grid-cols-12 { grid-template-columns: repeat(12, 1fr); }
+        .col-span-3 { grid-column: span 3; }
+        .col-span-4 { grid-column: span 4; }
+        .col-span-5 { grid-column: span 5; }
+        .gap-1 { gap: 4px; }
+        .gap-1\.5 { gap: 6px; }
+        .gap-2 { gap: 8px; }
+        .gap-2\.5 { gap: 10px; }
+        .gap-3 { gap: 12px; }
+        .space-y-0\.5 > * + * { margin-top: 2px; }
+        .space-y-2 > * + * { margin-top: 8px; }
+        .space-y-2\.5 > * + * { margin-top: 10px; }
+        .space-y-3 > * + * { margin-top: 12px; }
+        .space-y-4 > * + * { margin-top: 16px; }
+        .w-full { width: 100%; }
+        .w-5 { width: 20px; }
+        .h-5 { height: 20px; }
+        .w-8 { width: 32px; }
+        .h-8 { height: 32px; }
+        .w-10 { width: 40px; }
+        .h-10 { height: 40px; }
+        .max-w-lg { max-width: 100%; width: 100%; margin-left: auto; margin-right: auto; }
+        .max-w-xs { max-width: 340px; }
+        /* Items Grid: Tablet / Full Screen Rotation me bina scroll sab dikhane ke liye */
+        #items-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        #items-container > article {
+            margin-top: 0 !important;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 10px 12px !important;
+        }
+        @media (min-width: 640px) {
+            .max-w-lg { max-width: 100%; }
+            #items-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+        }
+        @media (min-width: 900px) {
+            .max-w-lg { max-width: 100%; }
+            #items-container {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 8px;
+            }
+            header .max-w-lg {
+                padding-top: 8px;
+                padding-bottom: 8px;
+            }
+            main.max-w-lg {
+                padding-top: 8px;
+            }
+            main.space-y-4 > * + * {
+                margin-top: 8px;
+            }
+            .footer-bar {
+                padding-top: 8px;
+                padding-bottom: 8px;
+            }
+            body {
+                padding-bottom: 62px;
+            }
+        }
+        @media (min-width: 1280px) {
+            #items-container {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 10px;
+            }
+        }
+        @media (min-width: 960px) {
+            .max-w-lg { max-width: 1440px; }
+            #items-container {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 14px;
+            }
+        }
+        @media (min-width: 1280px) {
+            #items-container {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 14px;
+            }
+        }
+        .p-1 { padding: 4px; }
+        .p-3 { padding: 12px; }
+        .p-3\.5 { padding: 14px; }
+        .p-4 { padding: 16px; }
+        .p-5 { padding: 20px; }
+        .px-1\.5 { padding-left: 6px; padding-right: 6px; }
+        .px-2 { padding-left: 8px; padding-right: 8px; }
+        .px-3 { padding-left: 12px; padding-right: 12px; }
+        .px-3\.5 { padding-left: 14px; padding-right: 14px; }
+        .px-4 { padding-left: 16px; padding-right: 16px; }
+        .px-5 { padding-left: 20px; padding-right: 20px; }
+        .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
+        .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+        .py-2 { padding-top: 8px; padding-bottom: 8px; }
+        .py-2\.5 { padding-top: 10px; padding-bottom: 10px; }
+        .py-3 { padding-top: 12px; padding-bottom: 12px; }
+        .py-3\.5 { padding-top: 14px; padding-bottom: 14px; }
+        .py-4 { padding-top: 16px; padding-bottom: 16px; }
+        .py-12 { padding-top: 48px; padding-bottom: 48px; }
+        .pt-1 { padding-top: 4px; }
+        .pt-2 { padding-top: 8px; }
+        .pt-4 { padding-top: 16px; }
+        .pb-1 { padding-bottom: 4px; }
+        .pl-9 { padding-left: 34px; }
+        .pr-3 { padding-right: 12px; }
+        .mb-1 { margin-bottom: 4px; }
+        .mb-1\.5 { margin-bottom: 6px; }
+        .mb-3 { margin-bottom: 12px; }
+        .mb-3\.5 { margin-bottom: 14px; }
+        .mt-0\.5 { margin-top: 2px; }
+        .mt-1 { margin-top: 4px; }
+        .mt-1\.5 { margin-top: 6px; }
+        .mr-1 { margin-right: 4px; }
+        .text-\[10px\] { font-size: 10px; }
+        .text-\[11px\] { font-size: 11px; }
+        .text-xs { font-size: 12px; }
+        .text-sm { font-size: 14px; }
+        .text-base { font-size: 16px; }
+        .text-lg { font-size: 18px; }
+        .text-xl { font-size: 20px; }
+        .text-2xl { font-size: 24px; }
+        .text-4xl { font-size: 36px; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .text-left { text-align: left; }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .leading-tight { line-height: 1.25; }
+        .leading-snug { line-height: 1.35; }
+        .leading-relaxed { line-height: 1.6; }
+        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .whitespace-nowrap { white-space: nowrap; }
+        .rounded-md { border-radius: 6px; }
+        .rounded-lg { border-radius: 8px; }
+        .rounded-xl { border-radius: 12px; }
+        .rounded-2xl { border-radius: 16px; }
+        .rounded-full { border-radius: 9999px; }
+        .border { border: 1px solid var(--slate-200); }
+        .border-t { border-top: 1px solid var(--slate-200); }
+        .border-b { border-bottom: 1px solid var(--slate-200); }
+        .border-dashed { border-style: dashed; }
+        .border-slate-100 { border-color: var(--slate-100); }
+        .border-slate-200 { border-color: var(--slate-200); }
+        .border-slate-300 { border-color: var(--slate-300); }
+        .border-amber-200 { border-color: var(--tea-200); }
+        .border-emerald-100 { border-color: var(--emerald-100); }
+        .border-teal-200 { border-color: #99f6e4; }
+        .border-rose-100 { border-color: var(--rose-100); }
+        .border-rose-200 { border-color: var(--rose-200); }
+        .bg-white { background-color: #ffffff; }
+        .bg-slate-50 { background-color: var(--slate-50); }
+        .bg-slate-100 { background-color: var(--slate-100); }
+        .bg-slate-200 { background-color: var(--slate-200); }
+        .bg-slate-700 { background-color: var(--slate-700); }
+        .bg-slate-900 { background-color: var(--slate-900); }
+        .bg-amber-50 { background-color: var(--tea-50); }
+        .bg-amber-100 { background-color: var(--tea-100); }
+        .bg-tea-700 { background-color: var(--tea-700); }
+        .bg-tea-800 { background-color: var(--tea-800); }
+        .bg-emerald-50 { background-color: var(--emerald-50); }
+        .bg-emerald-600 { background-color: var(--emerald-600); }
+        .bg-teal-50 { background-color: var(--teal-50); }
+        .bg-teal-100 { background-color: var(--teal-100); }
+        .bg-teal-700 { background-color: var(--teal-700); }
+        .bg-rose-50 { background-color: var(--rose-50); }
+        .bg-rose-100 { background-color: var(--rose-100); }
+        .bg-rose-600 { background-color: var(--rose-600); }
+        .text-white { color: #ffffff; }
+        .text-slate-400 { color: var(--slate-400); }
+        .text-slate-500 { color: var(--slate-500); }
+        .text-slate-600 { color: var(--slate-600); }
+        .text-slate-700 { color: var(--slate-700); }
+        .text-slate-800 { color: var(--slate-800); }
+        .text-amber-100 { color: var(--tea-100); }
+        .text-tea-700 { color: var(--tea-700); }
+        .text-tea-800 { color: var(--tea-800); }
+        .text-tea-900 { color: var(--tea-900); }
+        .text-emerald-100 { color: var(--emerald-100); }
+        .text-emerald-700 { color: var(--emerald-700); }
+        .text-emerald-800 { color: var(--emerald-800); }
+        .text-teal-700 { color: var(--teal-700); }
+        .text-teal-800 { color: var(--teal-800); }
+        .text-rose-600 { color: var(--rose-600); }
+        .text-rose-700 { color: var(--rose-700); }
+        .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+        .shadow-md { box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .shadow-xl { box-shadow: 0 12px 24px rgba(0,0,0,0.2); }
+        .shadow-2xl { box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .fixed { position: fixed; }
+        .sticky { position: sticky; }
+        .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+        .top-0 { top: 0; }
+        .bottom-0 { bottom: 0; }
+        .left-0 { left: 0; }
+        .right-0 { right: 0; }
+        .z-20 { z-index: 20; }
+        .z-30 { z-index: 30; }
+        .z-50 { z-index: 50; }
+        .overflow-hidden { overflow: hidden; }
+        .overflow-x-auto { overflow-x: auto; }
+        .overflow-y-auto { overflow-y: auto; }
+        .cursor-pointer { cursor: pointer; }
+        .outline-none { outline: none; }
+        button { border: none; background: transparent; cursor: pointer; }
+        input, select {
+            border: 1px solid var(--slate-300);
+            border-radius: 12px;
+            background: #fff;
+            color: var(--slate-800);
+        }
+        input:focus, select:focus {
+            border-color: var(--tea-600);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2);
+        }
+        header {
+            background: linear-gradient(90deg, var(--tea-800), var(--tea-700));
+            color: #fff;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+        }
+        .header-icon {
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.25);
+            font-size: 20px;
+        }
+        .footer-bar {
+            background: rgba(255,255,255,0.96);
+            border-top: 1px solid var(--slate-200);
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.06);
+        }
+        .modal-backdrop {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 12px;
+        }
+        .modal-card {
+            background: #fff;
+            width: 100%;
+            max-width: 480px;
+            max-height: 92vh;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+        .report-banner {
+            background: linear-gradient(90deg, var(--emerald-600), var(--teal-600));
+            color: #fff;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border-bottom: 1px solid var(--slate-100); }
+        .tap-btn:active { transform: scale(0.96); }
+        .search-icon {
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 13px;
+            color: var(--slate-400);
+        }
+        #toast {
+            bottom: 84px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--slate-900);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 12px;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+            z-index: 60;
+        }
+        @keyframes slideUp {
+            from { transform: translate(-50%, 100%); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+        .toast-enter { animation: slideUp 0.25s ease-out forwards; }
+        /* Premium English Watermark Background */
+        .item-card-premium {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffffff 0%, #fffdf8 100%);
+        }
+        .item-card-premium > *:not(.card-watermark) {
+            position: relative;
+            z-index: 1;
+        }
+        .card-watermark {
+            position: absolute;
+            right: -6px;
+            bottom: 4px;
+            font-size: 2.1rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(146, 64, 14, 0.055);
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+            white-space: nowrap;
+            z-index: 0;
+            transform: rotate(-8deg);
+            font-family: 'Georgia', system-ui, -apple-system, sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30">
+        <div class="max-w-lg px-4 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="header-icon w-10 h-10 rounded-xl flex items-center justify-center">☕</div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight">Chouhan Tea Stall</h1>
+                    <p class="text-xs text-amber-100 font-medium">स्टॉक और बिक्री मैनेजर (Offline)</p>
+                </div>
+            </div>
+            <button onclick="openAddItemModal()" class="tap-btn bg-white text-tea-800 px-3 py-2 rounded-xl text-xs font-bold shadow-sm flex items-center gap-1.5">
+                ➕ नया आइटम
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-lg px-3 pt-4 space-y-4">
+
+        <!-- Summary Dashboard Cards -->
+        <section class="grid grid-cols-3 gap-2.5">
+            <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-slate-500 mb-1">
+                    <span class="text-[11px] font-semibold">कुल आइटम</span>
+                    <span class="text-xs">📦</span>
+                </div>
+                <div id="stat-total-items" class="text-xl font-bold text-slate-800">0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-slate-500 mb-1">
+                    <span class="text-[11px] font-semibold">आज बिका</span>
+                    <span class="text-xs">📈</span>
+                </div>
+                <div id="stat-total-sold" class="text-xl font-bold text-emerald-700">0</div>
+                <div id="stat-total-profit" class="text-[10px] font-semibold text-teal-700 mt-0.5 truncate">लाभ: ₹0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-slate-500 mb-1">
+                    <span class="text-[11px] font-semibold">कम स्टॉक</span>
+                    <span class="text-xs">⚠️</span>
+                </div>
+                <div id="stat-low-stock" class="text-xl font-bold text-rose-600">0</div>
+            </div>
+        </section>
+
+        <!-- Search & Report Action Bar -->
+        <section class="flex gap-2 items-center">
+            <div class="relative flex-1">
+                <span class="search-icon absolute">🔍</span>
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    oninput="renderItems()"
+                    placeholder="सामान खोजें (जैसे: चाय, पानी)..." 
+                    class="w-full pl-9 pr-3 py-2.5 text-sm shadow-sm"
+                >
+            </div>
+                    <button onclick="openReportModal()" class="tap-btn shrink-0 bg-emerald-600 text-white px-3.5 py-2.5 rounded-xl text-xs font-bold shadow-sm flex items-center gap-1.5">
+                🧾 रिपोर्ट
+            </button>
+        </section>
+
+        <!-- Filter Pills -->
+        <section class="flex gap-2 overflow-x-auto pb-1">
+            <button onclick="setFilter('all')" id="filter-all" class="filter-pill tap-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-tea-700 text-white shadow-sm whitespace-nowrap">
+                सभी सामान
+            </button>
+            <button onclick="setFilter('low')" id="filter-low" class="filter-pill tap-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap">
+                ⚠️ कम स्टॉक
+            </button>
+            <button onclick="setFilter('sold')" id="filter-sold" class="filter-pill tap-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap">
+                🔥 आज बिके
+            </button>
+        </section>
+
+        <!-- Items List Container -->
+        <section id="items-container"></section>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300">
+            <div class="text-4xl mb-3">📭</div>
+            <p class="text-slate-600 font-semibold text-sm">कोई आइटम नहीं मिला</p>
+            <p class="text-slate-400 text-xs mt-1">नया आइटम जोड़ने के लिए ऊपर "➕ नया आइटम" दबाएँ</p>
+        </div>
+
+    </main>
+
+    <!-- Floating Bottom Quick Bar -->
+    <div class="footer-bar fixed bottom-0 left-0 right-0 px-4 py-3 z-20">
+        <div class="max-w-lg flex items-center justify-between gap-3">
+            <div>
+                <p class="text-[11px] font-medium text-slate-500">आज की कुल बिक्री (₹)</p>
+                <p id="footer-total-revenue" class="text-lg font-bold text-emerald-700 leading-tight">₹0</p>
+                <p id="footer-total-profit" class="text-[10px] font-semibold text-teal-700 leading-tight">अनुमानित लाभ: ₹0</p>
+            </div>
+            <button onclick="openReportModal()" class="tap-btn bg-tea-800 text-white px-4 py-2.5 rounded-xl text-sm font-bold shadow-md flex items-center gap-2">
+                📋 आज की रिपोर्ट / नया दिन
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal 1: Add / Edit Item -->
+    <div id="item-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center">
+        <div class="modal-card flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50 shrink-0">
+                <h2 id="item-modal-title" class="font-bold text-base text-slate-800">नया आइटम जोड़ें</h2>
+                <button onclick="closeModal('item-modal')" class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+            </div>
+            <form id="item-form" onsubmit="saveItem(event)" class="p-5 space-y-4 overflow-y-auto flex-1">
+                <input type="hidden" id="edit-item-id">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">सामान का नाम (Item Name) *</label>
+                    <input type="text" id="input-name" required placeholder="जैसे: सिगरेट, चाय, पानी बोतल..." class="w-full px-3.5 py-2.5 text-sm outline-none">
+                </div>
+
+                <!-- Pack to Piece Toggle Card -->
+                <div class="rounded-2xl border border-amber-200 bg-amber-50 p-3.5 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <label for="input-has-pack" class="text-xs font-bold text-tea-900 block cursor-pointer">
+                                डब्बा / पैक में आता है? (Pack to Piece)
+                            </label>
+                            <span class="text-[11px] text-tea-800">जैसे 1 डब्बे में 10 पीस, खरीद ₹125, डब्बा ₹145, पीस ₹15</span>
+                        </div>
+                        <input type="checkbox" id="input-has-pack" onchange="togglePackFields()" class="w-5 h-5 cursor-pointer">
+                    </div>
+
+                    <div id="pack-config-fields" class="hidden space-y-3 pt-2 border-t border-amber-200">
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">एक डब्बे में कितने पीस? *</label>
+                                <input type="number" id="input-pack-size" min="2" placeholder="10" oninput="updatePackCostPreview()" class="w-full px-3 py-2 text-sm font-semibold outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">डब्बे की खरीद कीमत ₹ *</label>
+                                <input type="number" id="input-pack-buy-price" min="0" step="0.5" placeholder="125" oninput="updatePackCostPreview()" class="w-full px-3 py-2 text-sm font-semibold outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">पूरा डब्बा बेचने की कीमत ₹ (वैकल्पिक)</label>
+                            <input type="number" id="input-pack-sell-price" min="0" step="0.5" placeholder="145" oninput="updatePackCostPreview()" class="w-full px-3 py-2 text-sm font-semibold outline-none">
+                        </div>
+                        <div id="pack-cost-preview" class="text-[11px] font-semibold text-tea-900 bg-white rounded-xl px-3 py-2 border border-amber-200 space-y-0.5">
+                            <div>सिंगल पीस: लागत ₹0.00 | लाभ ₹0.00</div>
+                            <div>पूरा डब्बा: लागत ₹0.00 | लाभ ₹0.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">यूनिट (Unit) *</label>
+                        <select id="input-unit" class="w-full px-3.5 py-2.5 text-sm outline-none">
+                            <option value="पीस">पीस (Piece)</option>
+                            <option value="कप">कप (Cup)</option>
+                            <option value="बोतल">बोतल (Bottle)</option>
+                            <option value="पैकेट">पैकेट (Packet)</option>
+                            <option value="लीटर">लीटर (Litre)</option>
+                            <option value="गिलास">गिलास (Glass)</option>
+                            <option value="किलो">किलो (Kg)</option>
+                            <option value="कैन">कैन (Can)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label id="label-sell-price" class="block text-xs font-bold text-slate-700 mb-1">प्रति पीस बेचने की कीमत ₹ *</label>
+                        <input type="number" id="input-price" required min="0" step="0.5" placeholder="15" oninput="updatePackCostPreview()" class="w-full px-3.5 py-2.5 text-sm outline-none">
+                    </div>
+                </div>
+
+                <!-- Standard Buy/Cost Price Field -->
+                <div id="standard-buy-price-field" class="space-y-2">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">खरीद / लागत कीमत प्रति यूनिट ₹</label>
+                        <input type="number" id="input-buy-price" min="0" step="0.5" placeholder="जैसे: चाय की लागत ₹4, पानी ₹12..." oninput="updateStandardProfitPreview()" class="w-full px-3.5 py-2.5 text-sm outline-none">
+                    </div>
+                    <div id="standard-profit-preview" class="text-[11px] font-semibold text-teal-800 bg-teal-50 rounded-xl px-3 py-2 border border-teal-200">
+                        प्रति यूनिट लाभ: ₹0.00
+                    </div>
+                </div>
+
+                <!-- Initial Stock Fields -->
+                <div id="standard-stock-fields" class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">शुरुआती स्टॉक *</label>
+                        <input type="number" id="input-stock" required min="0" placeholder="50" class="w-full px-3.5 py-2.5 text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">कम स्टॉक अलर्ट लिमिट</label>
+                        <input type="number" id="input-low-limit" required min="0" value="5" class="w-full px-3.5 py-2.5 text-sm outline-none">
+                    </div>
+                </div>
+
+                <div id="pack-stock-fields" class="hidden space-y-3">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">शुरुआती डब्बे (Packs)</label>
+                            <input type="number" id="input-init-packs" min="0" value="0" class="w-full px-3.5 py-2.5 text-sm outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">अतिरिक्त पीस (Loose)</label>
+                            <input type="number" id="input-init-loose-pieces" min="0" value="0" class="w-full px-3.5 py-2.5 text-sm outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">कम स्टॉक अलर्ट (कुल पीस में)</label>
+                        <input type="number" id="input-pack-low-limit" min="0" value="10" class="w-full px-3.5 py-2.5 text-sm outline-none">
+                    </div>
+                </div>
+
+                <div class="pt-2 flex gap-2.5">
+                    <button type="button" onclick="closeModal('item-modal')" class="flex-1 py-3 rounded-xl border border-slate-200 font-bold text-sm text-slate-600">रद्द करें</button>
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-tea-700 text-white font-bold text-sm shadow-md">सेव करें</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Add Incoming Stock -->
+    <div id="stock-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center">
+        <div class="modal-card max-w-xs">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-amber-50">
+                <div>
+                    <h2 class="font-bold text-base text-slate-800">स्टॉक जोड़ें (+ Stock)</h2>
+                    <p id="stock-modal-item-name" class="text-xs text-tea-800 font-semibold mt-0.5"></p>
+                </div>
+                <button onclick="closeModal('stock-modal')" class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-slate-500 shadow-sm font-bold">✕</button>
+            </div>
+            <form onsubmit="confirmAddStock(event)" class="p-5 space-y-4">
+                <input type="hidden" id="stock-item-id">
+
+                <div id="stock-add-mode-box" class="hidden space-y-3">
+                    <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
+                        <button type="button" id="mode-btn-pack" onclick="setStockAddMode('pack')" class="py-2 rounded-lg text-xs font-bold bg-tea-700 text-white shadow-sm">
+                            + डब्बा (Pack)
+                        </button>
+                        <button type="button" id="mode-btn-piece" onclick="setStockAddMode('piece')" class="py-2 rounded-lg text-xs font-bold text-slate-600">
+                            + पीस (Piece)
+                        </button>
+                    </div>
+                    <div id="pack-buy-price-update-box">
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">डब्बे की खरीद कीमत ₹ (वैकल्पिक)</label>
+                        <input type="number" id="input-stock-pack-buy-price" min="0" step="0.5" placeholder="125" class="w-full px-3 py-2 text-sm font-semibold outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label id="label-add-stock-qty" class="block text-xs font-bold text-slate-700 mb-1.5">कितना नया माल आया? (Quantity)</label>
+                    <input type="number" id="input-add-stock" required min="1" value="1" oninput="updateStockAddPreview()" placeholder="1" class="w-full px-4 py-3 text-lg font-bold text-center outline-none">
+                </div>
+                <div class="grid grid-cols-4 gap-2">
+                    <button type="button" onclick="quickSetStock(1)" class="py-1.5 bg-slate-100 text-slate-700 font-bold text-xs rounded-lg">+1</button>
+                    <button type="button" onclick="quickSetStock(5)" class="py-1.5 bg-slate-100 text-slate-700 font-bold text-xs rounded-lg">+5</button>
+                    <button type="button" onclick="quickSetStock(10)" class="py-1.5 bg-slate-100 text-slate-700 font-bold text-xs rounded-lg">+10</button>
+                    <button type="button" onclick="quickSetStock(20)" class="py-1.5 bg-slate-100 text-slate-700 font-bold text-xs rounded-lg">+20</button>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">स्टॉक आने की तारीख (Date)</label>
+                    <input type="date" id="input-stock-date" class="w-full px-3 py-2 text-xs font-semibold outline-none">
+                </div>
+                <div id="stock-add-preview" class="rounded-xl bg-teal-50 border border-teal-200 p-3 text-xs text-teal-900 space-y-1">
+                    <div class="flex justify-between"><span>नया कुल स्टॉक:</span> <b id="prev-new-stock">-</b></div>
+                    <div class="flex justify-between"><span>अनुमानित खरीद लागत:</span> <b id="prev-add-cost">₹0</b></div>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-tea-700 text-white font-bold text-sm shadow-md">
+                    ➕ स्टॉक में जोड़ें
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 3: Daily Report & Backup -->
+    <div id="report-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center">
+        <div class="modal-card flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <div>
+                    <h2 class="font-bold text-base text-slate-800">आज की बिक्री रिपोर्ट</h2>
+                    <p id="report-date" class="text-xs text-slate-500 font-medium"></p>
+                </div>
+                <button onclick="closeModal('report-modal')" class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+            </div>
+            
+            <div class="p-4 overflow-y-auto flex-1 space-y-4">
+                <div class="report-banner rounded-2xl p-4 flex items-center justify-between shadow-sm">
+                    <div>
+                        <p class="text-xs text-emerald-100 font-medium">आज की कुल बिक्री (₹)</p>
+                        <p id="report-total-revenue" class="text-2xl font-bold mt-0.5">₹0</p>
+                        <p id="report-total-profit" class="text-xs text-emerald-100 font-semibold mt-0.5">अनुमानित लाभ: ₹0</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs text-emerald-100 font-medium">कुल बिके पीस/यूनिट</p>
+                        <p id="report-total-units" class="text-xl font-bold mt-0.5">0</p>
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-xl overflow-hidden">
+                    <table class="text-left text-xs">
+                        <thead class="bg-slate-100 text-slate-600 font-bold">
+                            <tr>
+                                <th class="px-3 py-2.5">आइटम</th>
+                                <th class="px-2 py-2.5 text-center">बिका</th>
+                                <th class="px-2 py-2.5 text-right">बिक्री (₹)</th>
+                                <th class="px-3 py-2.5 text-right">बचा स्टॉक</th>
+                            </tr>
+                        </thead>
+                        <tbody id="report-table-body"></tbody>
+                    </table>
+                </div>
+
+                <!-- Added Stock History by Date -->
+                <div class="border border-amber-200 rounded-xl overflow-hidden bg-amber-50">
+                    <div class="px-3 py-2 bg-amber-100 border-b border-amber-200 flex items-center justify-between">
+                        <span class="text-xs font-bold text-tea-900">📅 स्टॉक जोड़ने का हिसाब (Date-wise)</span>
+                        <span id="report-stock-added-total" class="text-[11px] font-bold text-tea-800">₹0</span>
+                    </div>
+                    <div id="report-stock-history" class="max-h-40 overflow-y-auto divide-y divide-amber-100 text-xs p-2 space-y-1.5">
+                        <p class="text-slate-500 text-center py-2">अभी तक कोई नया स्टॉक नहीं जोड़ा गया</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 border-t border-slate-100 bg-slate-50 space-y-2.5">
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="downloadReportCSV()" class="tap-btn py-2.5 rounded-xl bg-tea-700 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1.5">
+                        ⬇️ रिपोर्ट डाउनलोड (CSV)
+                    </button>
+                    <button onclick="backupDataJSON()" class="tap-btn py-2.5 rounded-xl bg-slate-700 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1.5">
+                        💾 बैकअप सेव करें
+                    </button>
+                </div>
+                <label class="tap-btn w-full py-2.5 rounded-xl bg-white text-slate-700 border border-slate-300 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                    ⬆️ बैकअप रीस्टोर करें (फाइल चुनें)
+                    <input type="file" accept=".json" onchange="restoreDataJSON(event)" class="hidden">
+                </label>
+                <button onclick="copyReportForWhatsApp()" class="tap-btn w-full py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2">
+                    📋 WhatsApp के लिए कॉपी करें
+                </button>
+                <button onclick="confirmResetDay()" class="tap-btn w-full py-3 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-bold text-sm flex items-center justify-center gap-2">
+                    🔄 नया दिन शुरू करें (बिक्री 0 करें)
+                </button>
+                <button onclick="confirmLoadDefault62Items()" class="tap-btn w-full py-2.5 rounded-xl bg-amber-50 text-tea-900 border border-amber-200 font-bold text-xs flex items-center justify-center gap-2">
+                    📦 सभी 62 आइटम लोड करें (रीसेट)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: Custom Confirm Dialog -->
+    <div id="confirm-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center">
+        <div class="modal-card max-w-xs p-5 space-y-4">
+            <div>
+                <h3 id="confirm-title" class="font-bold text-base text-slate-800">पुष्टि करें</h3>
+                <p id="confirm-message" class="text-xs text-slate-600 mt-1.5 leading-relaxed"></p>
+            </div>
+            <div class="flex gap-2.5 pt-1">
+                <button onclick="closeModal('confirm-modal')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold text-xs">नहीं</button>
+                <button id="confirm-yes-btn" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white font-bold text-xs shadow-sm">हाँ, करें</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed hidden text-xs font-semibold flex items-center gap-2 whitespace-nowrap">
+        <span id="toast-icon">✅</span>
+        <span id="toast-msg"></span>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'chouhanTeaStallStock_v2';
+        const STOCK_HISTORY_KEY = 'chouhanTeaStallStockHistory_v1';
+        const DEFAULT_ITEMS = [
+            { id: 'item-1', name: 'Chai', watermark: 'CHAI', unit: 'कप', price: 15, buyPrice: 10, stock: 2000, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 50, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-2', name: 'Classic Regular', watermark: 'CLASSIC REGULAR', unit: 'पीस', price: 25, buyPrice: 22.5, stock: 40, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 20, packBuyPrice: 450, packSellPrice: 480 },
+            { id: 'item-3', name: 'Classic Double Burst', watermark: 'DOUBLE BURST', unit: 'पीस', price: 25, buyPrice: 22.5, stock: 40, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 20, packBuyPrice: 450, packSellPrice: 480 },
+            { id: 'item-4', name: 'Classic Mild', watermark: 'CLASSIC MILD', unit: 'पीस', price: 25, buyPrice: 22.5, stock: 40, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 20, packBuyPrice: 450, packSellPrice: 480 },
+            { id: 'item-5', name: 'Classic Ice Burst', watermark: 'ICE BURST', unit: 'पीस', price: 25, buyPrice: 22.5, stock: 40, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 20, packBuyPrice: 450, packSellPrice: 480 },
+            { id: 'item-6', name: 'Classic Ultra Mild', watermark: 'ULTRA MILD', unit: 'पीस', price: 25, buyPrice: 22.5, stock: 40, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 20, packBuyPrice: 450, packSellPrice: 480 },
+            { id: 'item-7', name: 'Classic Connect', watermark: 'CONNECT', unit: 'पीस', price: 25, buyPrice: 20, stock: 40, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 20, packBuyPrice: 400, packSellPrice: 440 },
+            { id: 'item-8', name: 'Classic Clove', watermark: 'CLASSIC CLOVE', unit: 'पीस', price: 20, buyPrice: 15, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 10, packBuyPrice: 150, packSellPrice: 220 },
+            { id: 'item-9', name: 'King', watermark: 'KING', unit: 'पीस', price: 25, buyPrice: 22.5, stock: 40, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 20, packBuyPrice: 450, packSellPrice: 480 },
+            { id: 'item-10', name: 'Lite', watermark: 'LITE', unit: 'पीस', price: 25, buyPrice: 22.5, stock: 40, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 20, packBuyPrice: 450, packSellPrice: 480 },
+            { id: 'item-11', name: 'Good Flake', watermark: 'GOOD FLAKE', unit: 'पीस', price: 15, buyPrice: 13, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 10, packBuyPrice: 130, packSellPrice: 140 },
+            { id: 'item-12', name: 'Flake', watermark: 'FLAKE', unit: 'पीस', price: 10, buyPrice: 8.5, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 10, packBuyPrice: 85, packSellPrice: 100 },
+            { id: 'item-13', name: 'Super Star', watermark: 'SUPER STAR', unit: 'पीस', price: 10, buyPrice: 8, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 10, packBuyPrice: 80, packSellPrice: 100 },
+            { id: 'item-14', name: 'Super Star Mint', watermark: 'STAR MINT', unit: 'पीस', price: 10, buyPrice: 8, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 10, packBuyPrice: 80, packSellPrice: 100 },
+            { id: 'item-15', name: 'Inde Mint', watermark: 'INDE MINT', unit: 'पीस', price: 15, buyPrice: 11.5, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 10, packBuyPrice: 115, packSellPrice: 140 },
+            { id: 'item-16', name: 'Flake Sky', watermark: 'FLAKE SKY', unit: 'पीस', price: 10, buyPrice: 8, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 10, packBuyPrice: 80, packSellPrice: 100 },
+            { id: 'item-17', name: 'Players', watermark: 'PLAYERS', unit: 'पीस', price: 20, buyPrice: 15, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 10, packBuyPrice: 150, packSellPrice: 220 },
+            { id: 'item-18', name: 'Classic Icon', watermark: 'CLASSIC ICON', unit: 'पीस', price: 15, buyPrice: 10, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 10, packBuyPrice: 100, packSellPrice: 130 },
+            { id: 'item-19', name: 'Smart Filter', watermark: 'SMART FILTER', unit: 'पीस', price: 15, buyPrice: 11, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 10, packBuyPrice: 110, packSellPrice: 140 },
+            { id: 'item-20', name: 'Smart Filter Pro', watermark: 'FILTER PRO', unit: 'पीस', price: 12, buyPrice: 9, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 10, packBuyPrice: 90, packSellPrice: 100 },
+            { id: 'item-21', name: 'Advance', watermark: 'ADVANCE', unit: 'पीस', price: 25, buyPrice: 22.5, stock: 40, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 20, packBuyPrice: 450, packSellPrice: 480 },
+            { id: 'item-22', name: 'Clove Mix', watermark: 'CLOVE MIX', unit: 'पीस', price: 25, buyPrice: 22.5, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 10, packBuyPrice: 225, packSellPrice: 240 },
+            { id: 'item-23', name: 'Marlboro Red', watermark: 'MARLBORO RED', unit: 'पीस', price: 25, buyPrice: 22.5, stock: 40, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 20, packBuyPrice: 450, packSellPrice: 480 },
+            { id: 'item-24', name: 'Marlboro Double Switch', watermark: 'DOUBLE SWITCH', unit: 'पीस', price: 25, buyPrice: 22.5, stock: 40, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 20, packBuyPrice: 450, packSellPrice: 480 },
+            { id: 'item-25', name: 'Black Filter', watermark: 'BLACK FILTER', unit: 'पीस', price: 25, buyPrice: 22, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 10, packBuyPrice: 220, packSellPrice: 280 },
+            { id: 'item-26', name: 'Black Crush', watermark: 'BLACK CRUSH', unit: 'पीस', price: 15, buyPrice: 11, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 10, packBuyPrice: 110, packSellPrice: 140 },
+            { id: 'item-27', name: 'White Crush', watermark: 'WHITE CRUSH', unit: 'पीस', price: 15, buyPrice: 11, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 10, packBuyPrice: 110, packSellPrice: 140 },
+            { id: 'item-28', name: 'Compact', watermark: 'COMPACT', unit: 'पीस', price: 15, buyPrice: 12, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 10, packBuyPrice: 120, packSellPrice: 140 },
+            { id: 'item-29', name: 'Shift', watermark: 'SHIFT', unit: 'पीस', price: 20, buyPrice: 15, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-30', name: 'Shift Duos', watermark: 'SHIFT DUOS', unit: 'पीस', price: 20, buyPrice: 15, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-31', name: 'Shift Define Pan', watermark: 'SHIFT PAN', unit: 'पीस', price: 20, buyPrice: 15, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-32', name: 'Edition', watermark: 'EDITION', unit: 'पीस', price: 20, buyPrice: 14, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 10, packBuyPrice: 140, packSellPrice: 220 },
+            { id: 'item-33', name: 'Total', watermark: 'TOTAL', unit: 'पीस', price: 10, buyPrice: 8, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 10, packBuyPrice: 80, packSellPrice: 100 },
+            { id: 'item-34', name: 'Mini Total', watermark: 'MINI TOTAL', unit: 'पीस', price: 7, buyPrice: 6, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 10, packBuyPrice: 60, packSellPrice: 70 },
+            { id: 'item-35', name: 'Original', watermark: 'ORIGINAL', unit: 'पीस', price: 7, buyPrice: 6, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 10, packBuyPrice: 60, packSellPrice: 65 },
+            { id: 'item-36', name: 'Royal', watermark: 'ROYAL', unit: 'पीस', price: 5, buyPrice: 4, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: true, packSize: 10, packBuyPrice: 40, packSellPrice: 50 },
+            { id: 'item-37', name: 'Rajnigandha + Tulsi', watermark: 'RG TULSI', unit: 'पीस', price: 25, buyPrice: 22, stock: 50, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-38', name: 'Plain Rajnigandha (RG)', watermark: 'RAJNIGANDHA', unit: 'पीस', price: 20, buyPrice: 18, stock: 50, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-39', name: 'Plain Tulsi', watermark: 'TULSI', unit: 'पीस', price: 7, buyPrice: 4, stock: 50, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-40', name: 'Raj Niwas', watermark: 'RAJ NIWAS', unit: 'पीस', price: 5, buyPrice: 4, stock: 50, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-41', name: 'Madhu', watermark: 'MADHU', unit: 'पीस', price: 5, buyPrice: 4, stock: 50, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-42', name: 'Mastafa', watermark: 'MASTAFA', unit: 'पीस', price: 5, buyPrice: 4, stock: 50, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-43', name: 'Director', watermark: 'DIRECTOR', unit: 'पीस', price: 10, buyPrice: 9, stock: 50, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-44', name: 'Signature + Tulsi', watermark: 'SIGN TULSI', unit: 'पीस', price: 15, buyPrice: 13, stock: 50, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-45', name: 'Plain Signature', watermark: 'SIGNATURE', unit: 'पीस', price: 12, buyPrice: 11, stock: 50, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-46', name: 'Bahubali', watermark: 'BAHUBALI', unit: 'पीस', price: 5, buyPrice: 4, stock: 50, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-47', name: 'Sikhar', watermark: 'SIKHAR', unit: 'पीस', price: 5, buyPrice: 4, stock: 50, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-48', name: 'Tansen', watermark: 'TANSEN', unit: 'पीस', price: 5, buyPrice: 4, stock: 50, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-49', name: 'Rajshree', watermark: 'RAJSHREE', unit: 'पीस', price: 5, buyPrice: 4, stock: 50, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-50', name: 'Kamla Pasand', watermark: 'KAMLA', unit: 'पीस', price: 6, buyPrice: 5, stock: 50, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-51', name: 'Mitha RG', watermark: 'MITHA RG', unit: 'पीस', price: 5, buyPrice: 4, stock: 50, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-52', name: 'Mini RG', watermark: 'MINI RG', unit: 'पीस', price: 10, buyPrice: 9, stock: 50, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-53', name: 'Water 500 ml', watermark: 'WATER 500ML', unit: 'बोतल', price: 10, buyPrice: 5, stock: 40, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 8, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-54', name: 'Water 1 Liter', watermark: 'WATER 1L', unit: 'बोतल', price: 20, buyPrice: 10, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 6, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-55', name: 'Campa Can', watermark: 'CAMPA CAN', unit: 'कैन', price: 35, buyPrice: 26, stock: 24, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 6, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-56', name: 'Coca-Cola', watermark: 'COCA-COLA', unit: 'बोतल', price: 20, buyPrice: 18, stock: 24, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 6, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-57', name: 'Pass Pass', watermark: 'PASS PASS', unit: 'पीस', price: 5, buyPrice: 5, stock: 50, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-58', name: 'Bolt', watermark: 'BOLT', unit: 'पीस', price: 10, buyPrice: 9, stock: 50, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-59', name: 'Tambaku', watermark: 'TAMBAKU', unit: 'पीस', price: 5, buyPrice: 4, stock: 50, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-60', name: 'Potato', watermark: 'POTATO', unit: 'पैकेट', price: 10, buyPrice: 8, stock: 30, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 6, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-61', name: 'Haldiram', watermark: 'HALDIRAM', unit: 'पैकेट', price: 5, buyPrice: 4, stock: 50, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 },
+            { id: 'item-62', name: 'Super G Biscuit', watermark: 'SUPER G', unit: 'पैकेट', price: 5, buyPrice: 4, stock: 50, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit: 10, hasPackUnits: false, packSize: 1, packBuyPrice: 0, packSellPrice: 0 }
+        ];
+
+        let items = [];
+        let stockHistory = [];
+        let activeFilter = 'all';
+        let toastTimeout = null;
+        let confirmCallback = null;
+        let currentStockAddMode = 'pack';
+        let lastSaleHistory = [];
+
+        function normalizeItem(raw) {
+            const packSize = Math.max(1, parseInt(raw.packSize, 10) || 1);
+            const hasPackUnits = Boolean(raw.hasPackUnits) && packSize > 1;
+            const packBuyPrice = Math.max(0, parseFloat(raw.packBuyPrice) || 0);
+            const packSellPrice = Math.max(0, parseFloat(raw.packSellPrice) || 0);
+            const price = Math.max(0, parseFloat(raw.price) || 0);
+            const soldToday = Math.max(0, parseInt(raw.soldToday, 10) || 0);
+            let buyPrice = Math.max(0, parseFloat(raw.buyPrice) || 0);
+            if (hasPackUnits && packBuyPrice > 0) {
+                buyPrice = packBuyPrice / packSize;
+            }
+            const defaultRevenue = soldToday * price;
+            const defaultProfit = buyPrice > 0 ? soldToday * (price - buyPrice) : 0;
+
+            return {
+                id: String(raw.id || Date.now() + Math.random()),
+                name: String(raw.name || 'आइटम'),
+                watermark: raw.watermark ? String(raw.watermark) : '',
+                unit: String(raw.unit || (hasPackUnits ? 'पीस' : 'यूनिट')),
+                price,
+                buyPrice,
+                stock: Math.max(0, parseInt(raw.stock, 10) || 0),
+                soldToday,
+                soldRevenueToday: typeof raw.soldRevenueToday === 'number' ? Math.max(0, raw.soldRevenueToday) : defaultRevenue,
+                soldProfitToday: typeof raw.soldProfitToday === 'number' ? raw.soldProfitToday : defaultProfit,
+                lowLimit: Math.max(0, parseInt(raw.lowLimit ?? 5, 10)),
+                hasPackUnits,
+                packSize: hasPackUnits ? packSize : 1,
+                packBuyPrice: hasPackUnits ? packBuyPrice : 0,
+                packSellPrice: hasPackUnits ? packSellPrice : 0
+            };
+        }
+
+        function formatStockDisplay(item) {
+            if (item.hasPackUnits && item.packSize > 1) {
+                const packs = Math.floor(item.stock / item.packSize);
+                const loose = item.stock % item.packSize;
+                if (packs > 0 && loose > 0) return `${packs} डब्बे + ${loose} पीस (कुल ${item.stock} पीस)`;
+                if (packs > 0 && loose === 0) return `${packs} डब्बे (कुल ${item.stock} पीस)`;
+                return `${item.stock} पीस`;
+            }
+            return `${item.stock} ${item.unit}`;
+        }
+
+        function formatShortStock(item) {
+            if (item.hasPackUnits && item.packSize > 1) {
+                const packs = Math.floor(item.stock / item.packSize);
+                const loose = item.stock % item.packSize;
+                if (packs > 0 && loose > 0) return `${packs}ड+${loose}पी`;
+                if (packs > 0) return `${packs} डब्बे`;
+                return `${item.stock} पीस`;
+            }
+            return `${item.stock} ${item.unit}`;
+        }
+
+        function getItemUnitCost(item) {
+            if (item.hasPackUnits && item.packSize > 1 && item.packBuyPrice > 0) {
+                return item.packBuyPrice / item.packSize;
+            }
+            return Math.max(0, parseFloat(item.buyPrice) || 0);
+        }
+
+        function getItemUnitProfit(item) {
+            const cost = getItemUnitCost(item);
+            return cost > 0 ? (item.price || 0) - cost : 0;
+        }
+
+        function getPackSaleMetrics(item) {
+            const packSize = Math.max(1, parseInt(item.packSize, 10) || 1);
+            const unitCost = getItemUnitCost(item);
+            const totalPackCost = item.packBuyPrice > 0 ? item.packBuyPrice : (unitCost * packSize);
+            const packRevenue = item.packSellPrice > 0 ? item.packSellPrice : ((item.price || 0) * packSize);
+            const hasCostInfo = item.packBuyPrice > 0 || unitCost > 0;
+            const packProfit = hasCostInfo ? (packRevenue - totalPackCost) : 0;
+            return { packSize, packRevenue, packProfit, totalPackCost };
+        }
+
+        function getItemTodayRevenue(item) {
+            return typeof item.soldRevenueToday === 'number' ? item.soldRevenueToday : (item.soldToday || 0) * (item.price || 0);
+        }
+
+        function getItemTodayProfit(item) {
+            if (typeof item.soldProfitToday === 'number') return item.soldProfitToday;
+            const cost = getItemUnitCost(item);
+            return cost > 0 ? (item.soldToday || 0) * ((item.price || 0) - cost) : 0;
+        }
+
+        function initApp() {
+            const savedData = localStorage.getItem(STORAGE_KEY);
+            if (savedData) {
+                try {
+                    const parsed = JSON.parse(savedData);
+                    items = Array.isArray(parsed) ? parsed.map(normalizeItem) : DEFAULT_ITEMS.map(normalizeItem);
+                } catch (e) {
+                    items = DEFAULT_ITEMS.map(normalizeItem);
+                }
+            } else {
+                items = DEFAULT_ITEMS.map(normalizeItem);
+            }
+            const savedHistory = localStorage.getItem(STOCK_HISTORY_KEY);
+            if (savedHistory) {
+                try {
+                    const parsedHist = JSON.parse(savedHistory);
+                    stockHistory = Array.isArray(parsedHist) ? parsedHist : [];
+                } catch (e) {
+                    stockHistory = [];
+                }
+            }
+            saveData();
+            renderItems();
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+                localStorage.setItem(STOCK_HISTORY_KEY, JSON.stringify(stockHistory));
+            } catch (e) {
+                showToast('फोन में डेटा सेव नहीं हो पाया', 'error');
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-msg');
+            const iconEl = document.getElementById('toast-icon');
+            msgEl.textContent = message;
+            iconEl.textContent = type === 'warning' ? '⚠️' : (type === 'error' ? '❌' : '✅');
+            toast.classList.remove('hidden', 'toast-enter');
+            void toast.offsetWidth;
+            toast.classList.add('toast-enter');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.add('hidden'), 2200);
+        }
+
+        function setFilter(filterType) {
+            activeFilter = filterType;
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                btn.className = 'filter-pill tap-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap';
+            });
+            const activeBtn = document.getElementById(`filter-${filterType}`);
+            if (activeBtn) {
+                activeBtn.className = 'filter-pill tap-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-tea-700 text-white shadow-sm whitespace-nowrap';
+            }
+            renderItems();
+        }
+
+        function updateDashboardStats() {
+            const totalItems = items.length;
+            let totalSold = 0, totalRevenue = 0, totalProfit = 0, lowCount = 0;
+            items.forEach(item => {
+                totalSold += (item.soldToday || 0);
+                totalRevenue += getItemTodayRevenue(item);
+                totalProfit += getItemTodayProfit(item);
+                if (item.stock <= (item.lowLimit ?? 5)) lowCount += 1;
+            });
+            document.getElementById('stat-total-items').textContent = totalItems;
+            document.getElementById('stat-total-sold').textContent = totalSold;
+            document.getElementById('stat-total-profit').textContent = `लाभ: ₹${totalProfit.toFixed(totalProfit % 1 === 0 ? 0 : 2)}`;
+            document.getElementById('stat-low-stock').textContent = lowCount;
+            document.getElementById('footer-total-revenue').textContent = `₹${totalRevenue.toLocaleString('en-IN')}`;
+            document.getElementById('footer-total-profit').textContent = `अनुमानित लाभ: ₹${totalProfit.toFixed(totalProfit % 1 === 0 ? 0 : 2)}`;
+        }
+
+        function getWatermarkText(name) {
+            const n = String(name || '').toLowerCase();
+            if (n.includes('सिगरेट') || n.includes('cig')) return 'CIGARETTE';
+            if (n.includes('चाय') || n.includes('chai') || n.includes('tea')) return 'CHAI';
+            if (n.includes('पानी') || n.includes('paani') || n.includes('water')) {
+                if (n.includes('500')) return 'WATER 500ML';
+                if (n.includes('1l') || n.includes('1 l')) return 'WATER 1L';
+                return 'WATER';
+            }
+            if (n.includes('cold drink') || n.includes('कोल्ड')) {
+                if (n.includes('बड़ा') || n.includes('big') || n.includes('large')) return 'DRINK LARGE';
+                if (n.includes('छोटा') || n.includes('small')) return 'DRINK SMALL';
+                return 'COLD DRINK';
+            }
+            if (n.includes('biscuit') || n.includes('बिस्किट')) return 'BISCUIT';
+            if (n.includes('doodh') || n.includes('दूध') || n.includes('milk')) return 'MILK';
+            const eng = String(name || '').replace(/[^\x20-\x7E]/g, '').replace(/[()]/g, ' ').trim();
+            return (eng || 'ITEM').toUpperCase().slice(0, 14);
+        }
+
+        function renderItems() {
+            updateDashboardStats();
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            const container = document.getElementById('items-container');
+            const emptyState = document.getElementById('empty-state');
+
+            let filtered = items.filter(item => {
+                const matchesSearch = item.name.toLowerCase().includes(query) || item.unit.toLowerCase().includes(query);
+                if (!matchesSearch) return false;
+                if (activeFilter === 'low') return item.stock <= (item.lowLimit ?? 5);
+                if (activeFilter === 'sold') return item.soldToday > 0;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            container.innerHTML = filtered.map(item => {
+                const isLow = item.stock <= (item.lowLimit ?? 5);
+                const isOut = item.stock <= 0;
+                const isPack = item.hasPackUnits && item.packSize > 1;
+                const costPerUnit = getItemUnitCost(item);
+                const profitPerUnit = getItemUnitProfit(item);
+                const todayProfit = getItemTodayProfit(item);
+                const itemRevenue = getItemTodayRevenue(item);
+                const packMetrics = isPack ? getPackSaleMetrics(item) : null;
+                const hasLastSale = lastSaleHistory.some(entry => entry.itemId === item.id);
+
+                return `
+                <article class="item-card-premium bg-white rounded-2xl p-4 shadow-sm border ${isLow ? 'border-rose-200' : 'border-slate-100'}">
+                    <div class="card-watermark" aria-hidden="true">${escapeHtml(item.watermark || getWatermarkText(item.name))}</div>
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="font-bold text-base text-slate-800 leading-snug">${escapeHtml(item.name)}</h3>
+                                ${isPack ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-tea-900 border border-amber-200">${item.packSize} पीस/डब्बा</span>` : ''}
+                                ${isOut 
+                                    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-600 text-white">खत्म!</span>` 
+                                    : isLow 
+                                        ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-200">कम स्टॉक</span>` 
+                                        : ''}
+                            </div>
+                            <p class="text-xs text-slate-500 font-medium mt-0.5">
+                                बेचने का रेट: <span class="text-slate-800 font-bold">₹${item.price}</span> / ${escapeHtml(item.unit)}
+                                ${isPack && item.packSellPrice > 0 ? ` • डब्बा बिक्री: <span class="text-emerald-700 font-bold">₹${item.packSellPrice}</span>` : ''}
+                                ${costPerUnit > 0 ? ` • लागत: <span class="font-semibold text-slate-700">₹${costPerUnit.toFixed(costPerUnit % 1 === 0 ? 0 : 2)}</span> • <span class="${profitPerUnit >= 0 ? 'text-teal-700' : 'text-rose-600'} font-bold">लाभ: ₹${profitPerUnit.toFixed(profitPerUnit % 1 === 0 ? 0 : 2)}/${escapeHtml(item.unit)}</span>` : ''}
+                                ${isPack && item.packBuyPrice > 0 ? `<span class="block text-[10px] text-slate-400 mt-0.5">डब्बा खरीद: ₹${item.packBuyPrice} • डब्बा लाभ: ₹${packMetrics.packProfit.toFixed(packMetrics.packProfit % 1 === 0 ? 0 : 2)} • सिंगल लाभ: ₹${profitPerUnit.toFixed(profitPerUnit % 1 === 0 ? 0 : 2)}/पीस</span>` : ''}
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button onclick="openEditItemModal('${item.id}')" title="एडिट करें" class="w-8 h-8 rounded-lg bg-slate-50 text-slate-600 flex items-center justify-center text-xs">✏️</button>
+                            <button onclick="confirmDeleteItem('${item.id}')" title="हटाएँ" class="w-8 h-8 rounded-lg bg-slate-50 text-rose-600 flex items-center justify-center text-xs">🗑️</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 mb-3.5">
+                        <div class="rounded-xl px-3 py-2 ${isLow ? 'bg-rose-50 border border-rose-100' : 'bg-slate-50 border border-slate-100'} flex flex-col justify-center">
+                            <span class="text-[11px] font-medium ${isLow ? 'text-rose-700' : 'text-slate-500'}">बचा स्टॉक</span>
+                            <span class="text-sm font-bold ${isLow ? 'text-rose-700' : 'text-slate-800'} mt-0.5">${escapeHtml(formatStockDisplay(item))}</span>
+                        </div>
+                        <div class="rounded-xl px-3 py-2 bg-emerald-50 border border-emerald-100 flex flex-col justify-center">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-medium text-emerald-800">आज बिका</span>
+                                <span class="text-[11px] font-bold text-emerald-700">₹${itemRevenue.toFixed(itemRevenue % 1 === 0 ? 0 : 2)}</span>
+                            </div>
+                            <div class="flex items-baseline justify-between mt-0.5">
+                                <span class="text-base font-bold text-emerald-700">${item.soldToday} <span class="text-[11px] font-medium">${escapeHtml(item.unit)}</span></span>
+                                ${costPerUnit > 0 || (isPack && item.packBuyPrice > 0)
+                                    ? `<span class="text-[10px] font-bold ${todayProfit >= 0 ? 'text-teal-700 bg-teal-100' : 'text-rose-700 bg-rose-100'} px-1.5 py-0.5 rounded-md">लाभ: ₹${todayProfit.toFixed(todayProfit % 1 === 0 ? 0 : 2)}</span>` 
+                                    : ''}
+                            </div>
+                        </div>
+                    </div>
+
+                    ${isPack ? `
+                    <div class="space-y-2">
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="sellOne('${item.id}')" class="tap-btn py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1">
+                                ➖ 1 पीस बिका (₹${item.price})
+                            </button>
+                            <button onclick="sellPack('${item.id}')" class="tap-btn py-2.5 rounded-xl bg-teal-700 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1">
+                                📦 1 डब्बा बिका (₹${packMetrics.packRevenue})
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="undoSellOne('${item.id}')" class="tap-btn py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center gap-1" ${item.soldToday <= 0 && !hasLastSale ? 'disabled style="opacity:0.45"' : ''}>
+                                ↩️ वापस करें
+                            </button>
+                            <button onclick="openAddStockModal('${item.id}')" class="tap-btn py-2 rounded-xl bg-amber-100 text-tea-900 border border-amber-200 font-bold text-xs flex items-center justify-center gap-1">
+                                ➕ स्टॉक
+                            </button>
+                        </div>
+                    </div>
+                    ` : `
+                    <div class="grid grid-cols-12 gap-2">
+                        <button onclick="sellOne('${item.id}')" class="tap-btn col-span-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1">
+                            ➖ बिका (+1)
+                        </button>
+                        <button onclick="undoSellOne('${item.id}')" title="वापस करें" class="tap-btn col-span-3 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm flex items-center justify-center" ${item.soldToday <= 0 ? 'disabled style="opacity:0.45"' : ''}>
+                            ↩️
+                        </button>
+                        <button onclick="openAddStockModal('${item.id}')" class="tap-btn col-span-4 py-2.5 rounded-xl bg-amber-100 text-tea-900 border border-amber-200 font-bold text-xs flex items-center justify-center gap-1">
+                            ➕ स्टॉक
+                        </button>
+                    </div>
+                    `}
+                </article>
+                `;
+            }).join('');
+        }
+
+        function sellOne(id) {
+            const item = items.find(i => i.id === id);
+            if (!item) return;
+            if (item.stock <= 0) {
+                showToast(`${item.name} का स्टॉक खत्म हो गया है!`, 'warning');
+                return;
+            }
+            const unitPrice = item.price || 0;
+            const unitCost = getItemUnitCost(item);
+            const unitProfit = unitCost > 0 ? (unitPrice - unitCost) : 0;
+
+            item.stock -= 1;
+            item.soldToday += 1;
+            item.soldRevenueToday = getItemTodayRevenue(item) + unitPrice;
+            item.soldProfitToday = getItemTodayProfit(item) + unitProfit;
+
+            lastSaleHistory.push({ itemId: item.id, unitsSold: 1, revenue: unitPrice, profit: unitProfit });
+            saveData();
+            renderItems();
+            showToast(`${item.name}: 1 ${item.unit} बिका (+₹${unitPrice})`);
+        }
+
+        function sellPack(id) {
+            const item = items.find(i => i.id === id);
+            if (!item) return;
+            const { packSize, packRevenue, packProfit } = getPackSaleMetrics(item);
+            if (item.stock < packSize) {
+                showToast(`${item.name} में पूरा 1 डब्बा (${packSize} पीस) स्टॉक नहीं है!`, 'warning');
+                return;
+            }
+            item.stock -= packSize;
+            item.soldToday += packSize;
+            item.soldRevenueToday = getItemTodayRevenue(item) + packRevenue;
+            item.soldProfitToday = getItemTodayProfit(item) + packProfit;
+
+            lastSaleHistory.push({ itemId: item.id, unitsSold: packSize, revenue: packRevenue, profit: packProfit });
+            saveData();
+            renderItems();
+            showToast(`${item.name}: 1 डब्बा (${packSize} पीस) बिका (+₹${packRevenue})`);
+        }
+
+        function undoSellOne(id) {
+            const item = items.find(i => i.id === id);
+            if (!item || item.soldToday <= 0) return;
+
+            const historyIndex = [...lastSaleHistory].map((h, idx) => ({ h, idx }))
+                .reverse()
+                .find(entry => entry.h.itemId === id);
+
+            if (historyIndex) {
+                const { unitsSold, revenue, profit } = historyIndex.h;
+                lastSaleHistory.splice(historyIndex.idx, 1);
+                item.stock += unitsSold;
+                item.soldToday = Math.max(0, item.soldToday - unitsSold);
+                item.soldRevenueToday = Math.max(0, getItemTodayRevenue(item) - revenue);
+                item.soldProfitToday = getItemTodayProfit(item) - profit;
+                showToast(`${item.name} (${unitsSold} ${item.unit} वापस जोड़ा गया)`, 'warning');
+            } else {
+                const unitPrice = item.price || 0;
+                const unitProfit = getItemUnitProfit(item);
+                item.stock += 1;
+                item.soldToday -= 1;
+                item.soldRevenueToday = Math.max(0, getItemTodayRevenue(item) - unitPrice);
+                item.soldProfitToday = getItemTodayProfit(item) - unitProfit;
+                showToast(`${item.name} (1 ${item.unit} वापस जोड़ा गया)`, 'warning');
+            }
+            saveData();
+            renderItems();
+        }
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function togglePackFields() {
+            const hasPack = document.getElementById('input-has-pack').checked;
+            document.getElementById('pack-config-fields').classList.toggle('hidden', !hasPack);
+            document.getElementById('standard-buy-price-field').classList.toggle('hidden', hasPack);
+            document.getElementById('standard-stock-fields').classList.toggle('hidden', hasPack);
+            document.getElementById('pack-stock-fields').classList.toggle('hidden', !hasPack);
+
+            const stockInput = document.getElementById('input-stock');
+            const lowLimitInput = document.getElementById('input-low-limit');
+            const packSizeInput = document.getElementById('input-pack-size');
+            const packLowLimitInput = document.getElementById('input-pack-low-limit');
+            const sellLabel = document.getElementById('label-sell-price');
+
+            if (hasPack) {
+                stockInput.required = false;
+                lowLimitInput.required = false;
+                packSizeInput.required = true;
+                packLowLimitInput.required = true;
+                sellLabel.textContent = 'सिंगल पीस बेचने की कीमत ₹ *';
+                if (!packSizeInput.value) packSizeInput.value = 10;
+                updatePackCostPreview();
+            } else {
+                stockInput.required = true;
+                lowLimitInput.required = true;
+                packSizeInput.required = false;
+                packLowLimitInput.required = false;
+                sellLabel.textContent = 'बिक्री रेट (₹) *';
+                updateStandardProfitPreview();
+            }
+        }
+
+        function updatePackCostPreview() {
+            const hasPack = document.getElementById('input-has-pack').checked;
+            if (!hasPack) {
+                updateStandardProfitPreview();
+                return;
+            }
+            const packSize = Math.max(1, parseInt(document.getElementById('input-pack-size').value, 10) || 1);
+            const packBuyPrice = Math.max(0, parseFloat(document.getElementById('input-pack-buy-price').value) || 0);
+            const pieceSellPrice = Math.max(0, parseFloat(document.getElementById('input-price').value) || 0);
+            const rawPackSell = parseFloat(document.getElementById('input-pack-sell-price').value);
+            const packSellPrice = (!isNaN(rawPackSell) && rawPackSell > 0) ? rawPackSell : (pieceSellPrice * packSize);
+
+            const costPerPiece = packBuyPrice / packSize;
+            const profitPerPiece = pieceSellPrice - costPerPiece;
+            const packProfit = packSellPrice - packBuyPrice;
+
+            document.getElementById('pack-cost-preview').innerHTML = `
+                <div>सिंगल पीस: लागत <b>₹${costPerPiece.toFixed(2)}</b> | लाभ <b class="${profitPerPiece >= 0 ? 'text-emerald-700' : 'text-rose-600'}">₹${profitPerPiece.toFixed(2)}</b> (${packSize} पीस पर <b>₹${(profitPerPiece * packSize).toFixed(2)}</b>)</div>
+                <div>पूरा डब्बा (₹${packSellPrice}): लागत <b>₹${packBuyPrice.toFixed(2)}</b> | लाभ <b class="${packProfit >= 0 ? 'text-emerald-700' : 'text-rose-600'}">₹${packProfit.toFixed(2)}</b></div>
+            `;
+        }
+
+        function updateStandardProfitPreview() {
+            const buyPrice = Math.max(0, parseFloat(document.getElementById('input-buy-price').value) || 0);
+            const sellPrice = Math.max(0, parseFloat(document.getElementById('input-price').value) || 0);
+            const previewEl = document.getElementById('standard-profit-preview');
+            if (!previewEl) return;
+            if (buyPrice <= 0) {
+                previewEl.innerHTML = 'प्रति यूनिट लाभ जानने के लिए ऊपर खरीद/लागत कीमत लिखें';
+                return;
+            }
+            const profit = sellPrice - buyPrice;
+            previewEl.innerHTML = `प्रति यूनिट लागत: <b>₹${buyPrice.toFixed(2)}</b> | प्रति यूनिट लाभ: <b class="${profit >= 0 ? 'text-emerald-700' : 'text-rose-600'}">₹${profit.toFixed(2)}</b>`;
+        }
+
+        function openAddItemModal() {
+            document.getElementById('item-modal-title').textContent = 'नया आइटम जोड़ें';
+            document.getElementById('edit-item-id').value = '';
+            document.getElementById('item-form').reset();
+            document.getElementById('input-has-pack').checked = false;
+            document.getElementById('input-buy-price').value = '';
+            document.getElementById('input-low-limit').value = 5;
+            document.getElementById('input-pack-low-limit').value = 10;
+            document.getElementById('input-init-packs').value = 0;
+            document.getElementById('input-init-loose-pieces').value = 0;
+            togglePackFields();
+            openModal('item-modal');
+        }
+
+        function openEditItemModal(id) {
+            const item = items.find(i => i.id === id);
+            if (!item) return;
+            document.getElementById('item-modal-title').textContent = 'आइटम एडिट करें';
+            document.getElementById('edit-item-id').value = item.id;
+            document.getElementById('input-name').value = item.name;
+            document.getElementById('input-unit').value = item.unit;
+            document.getElementById('input-price').value = item.price;
+
+            const isPack = Boolean(item.hasPackUnits && item.packSize > 1);
+            document.getElementById('input-has-pack').checked = isPack;
+            togglePackFields();
+
+            if (isPack) {
+                document.getElementById('input-pack-size').value = item.packSize;
+                document.getElementById('input-pack-buy-price').value = item.packBuyPrice || 0;
+                document.getElementById('input-pack-sell-price').value = item.packSellPrice || '';
+                document.getElementById('input-init-packs').value = Math.floor(item.stock / item.packSize);
+                document.getElementById('input-init-loose-pieces').value = item.stock % item.packSize;
+                document.getElementById('input-pack-low-limit').value = item.lowLimit ?? 10;
+                updatePackCostPreview();
+            } else {
+                document.getElementById('input-buy-price').value = item.buyPrice || '';
+                document.getElementById('input-stock').value = item.stock;
+                document.getElementById('input-low-limit').value = item.lowLimit ?? 5;
+                updateStandardProfitPreview();
+            }
+            openModal('item-modal');
+        }
+
+        function saveItem(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-item-id').value;
+            const name = document.getElementById('input-name').value.trim();
+            const unit = document.getElementById('input-unit').value;
+            const price = parseFloat(document.getElementById('input-price').value) || 0;
+            const hasPackUnits = document.getElementById('input-has-pack').checked;
+            if (!name) return;
+
+            let packSize = 1, packBuyPrice = 0, packSellPrice = 0, buyPrice = 0, stock = 0, lowLimit = 5;
+            if (hasPackUnits) {
+                packSize = Math.max(2, parseInt(document.getElementById('input-pack-size').value, 10) || 10);
+                packBuyPrice = Math.max(0, parseFloat(document.getElementById('input-pack-buy-price').value) || 0);
+                packSellPrice = Math.max(0, parseFloat(document.getElementById('input-pack-sell-price').value) || 0);
+                buyPrice = packBuyPrice > 0 ? (packBuyPrice / packSize) : 0;
+                const initPacks = Math.max(0, parseInt(document.getElementById('input-init-packs').value, 10) || 0);
+                const initLoose = Math.max(0, parseInt(document.getElementById('input-init-loose-pieces').value, 10) || 0);
+                stock = (initPacks * packSize) + initLoose;
+                lowLimit = Math.max(0, parseInt(document.getElementById('input-pack-low-limit').value, 10) || 10);
+            } else {
+                buyPrice = Math.max(0, parseFloat(document.getElementById('input-buy-price').value) || 0);
+                stock = Math.max(0, parseInt(document.getElementById('input-stock').value, 10) || 0);
+                lowLimit = Math.max(0, parseInt(document.getElementById('input-low-limit').value, 10) || 5);
+            }
+
+            if (id) {
+                const idx = items.findIndex(i => i.id === id);
+                if (idx !== -1) {
+                    items[idx] = { ...items[idx], name, unit, price, buyPrice, stock, lowLimit, hasPackUnits, packSize: hasPackUnits ? packSize : 1, packBuyPrice: hasPackUnits ? packBuyPrice : 0, packSellPrice: hasPackUnits ? packSellPrice : 0 };
+                    showToast('आइटम अपडेट हो गया!');
+                }
+            } else {
+                items.unshift({ id: Date.now().toString(), name, unit, price, buyPrice, stock, soldToday: 0, soldRevenueToday: 0, soldProfitToday: 0, lowLimit, hasPackUnits, packSize: hasPackUnits ? packSize : 1, packBuyPrice: hasPackUnits ? packBuyPrice : 0, packSellPrice: hasPackUnits ? packSellPrice : 0 });
+                showToast('नया आइटम जुड़ गया!');
+            }
+            saveData();
+            closeModal('item-modal');
+            renderItems();
+        }
+
+        function confirmDeleteItem(id) {
+            const item = items.find(i => i.id === id);
+            if (!item) return;
+            showConfirm('आइटम हटाएँ?', `क्या आप वाकई "${item.name}" को लिस्ट से हटाना चाहते हैं?`, () => {
+                items = items.filter(i => i.id !== id);
+                saveData();
+                renderItems();
+                showToast('आइटम हटा दिया गया', 'error');
+            });
+        }
+
+        function openAddStockModal(id) {
+            const item = items.find(i => i.id === id);
+            if (!item) return;
+            document.getElementById('stock-item-id').value = item.id;
+            document.getElementById('stock-modal-item-name').textContent = `${item.name} (अभी: ${formatStockDisplay(item)})`;
+            document.getElementById('input-add-stock').value = '1';
+            document.getElementById('input-stock-date').value = new Date().toISOString().slice(0, 10);
+
+            const isPack = item.hasPackUnits && item.packSize > 1;
+            const modeBox = document.getElementById('stock-add-mode-box');
+            if (isPack) {
+                modeBox.classList.remove('hidden');
+                document.getElementById('input-stock-pack-buy-price').value = item.packBuyPrice || '';
+                document.getElementById('input-stock-pack-buy-price').oninput = updateStockAddPreview;
+                setStockAddMode('pack');
+            } else {
+                modeBox.classList.add('hidden');
+                document.getElementById('label-add-stock-qty').textContent = `कितना नया माल आया? (${item.unit} में)`;
+                updateStockAddPreview();
+            }
+            openModal('stock-modal');
+        }
+
+        function setStockAddMode(mode) {
+            const item = items.find(i => i.id === document.getElementById('stock-item-id').value);
+            currentStockAddMode = mode;
+            const packBtn = document.getElementById('mode-btn-pack');
+            const pieceBtn = document.getElementById('mode-btn-piece');
+            const buyPriceBox = document.getElementById('pack-buy-price-update-box');
+            const qtyLabel = document.getElementById('label-add-stock-qty');
+
+            if (mode === 'pack') {
+                packBtn.className = 'py-2 rounded-lg text-xs font-bold bg-tea-700 text-white shadow-sm';
+                pieceBtn.className = 'py-2 rounded-lg text-xs font-bold text-slate-600';
+                buyPriceBox.classList.remove('hidden');
+                qtyLabel.textContent = `कितने डब्बे आए? (1 डब्बा = ${item ? item.packSize : 10} पीस)`;
+            } else {
+                pieceBtn.className = 'py-2 rounded-lg text-xs font-bold bg-tea-700 text-white shadow-sm';
+                packBtn.className = 'py-2 rounded-lg text-xs font-bold text-slate-600';
+                buyPriceBox.classList.add('hidden');
+                qtyLabel.textContent = 'कितने पीस आए? (Loose Pieces)';
+            }
+            updateStockAddPreview();
+        }
+
+        function quickSetStock(qty) {
+            document.getElementById('input-add-stock').value = qty;
+            updateStockAddPreview();
+        }
+
+        function updateStockAddPreview() {
+            const id = document.getElementById('stock-item-id').value;
+            const item = items.find(i => i.id === id);
+            if (!item) return;
+            const qty = Math.max(0, parseInt(document.getElementById('input-add-stock').value, 10) || 0);
+            let addedUnits = qty;
+            let totalCost = 0;
+
+            if (item.hasPackUnits && item.packSize > 1 && currentStockAddMode === 'pack') {
+                addedUnits = qty * item.packSize;
+                const packBuy = parseFloat(document.getElementById('input-stock-pack-buy-price').value);
+                const effectivePackBuy = (!isNaN(packBuy) && packBuy > 0) ? packBuy : (item.packBuyPrice || 0);
+                totalCost = qty * effectivePackBuy;
+            } else {
+                totalCost = qty * getItemUnitCost(item);
+            }
+
+            const newTotalStock = item.stock + addedUnits;
+            document.getElementById('prev-new-stock').textContent = `${item.stock} + ${addedUnits} = ${newTotalStock} ${item.unit}`;
+            document.getElementById('prev-add-cost').textContent = `₹${totalCost.toFixed(totalCost % 1 === 0 ? 0 : 2)}`;
+        }
+
+        function confirmAddStock(e) {
+            e.preventDefault();
+            const id = document.getElementById('stock-item-id').value;
+            const qty = parseInt(document.getElementById('input-add-stock').value, 10) || 0;
+            if (qty <= 0) return;
+            const item = items.find(i => i.id === id);
+            if (!item) return;
+            const stockDate = document.getElementById('input-stock-date').value || new Date().toISOString().slice(0, 10);
+
+            let addedUnits = qty;
+            let totalCost = 0;
+            let label = `${qty} ${item.unit}`;
+
+            if (item.hasPackUnits && item.packSize > 1 && currentStockAddMode === 'pack') {
+                addedUnits = qty * item.packSize;
+                item.stock += addedUnits;
+                const newBuyPrice = parseFloat(document.getElementById('input-stock-pack-buy-price').value);
+                if (!isNaN(newBuyPrice) && newBuyPrice > 0) {
+                    item.packBuyPrice = newBuyPrice;
+                    item.buyPrice = newBuyPrice / item.packSize;
+                }
+                totalCost = qty * (item.packBuyPrice || 0);
+                label = `${qty} डब्बा (${addedUnits} पीस)`;
+                showToast(`${item.name}: +${label} | लागत ₹${totalCost.toFixed(0)} (${stockDate})`);
+            } else {
+                item.stock += qty;
+                totalCost = qty * getItemUnitCost(item);
+                showToast(`${item.name}: +${label} | लागत ₹${totalCost.toFixed(0)} (${stockDate})`);
+            }
+
+            stockHistory.unshift({
+                id: Date.now().toString(),
+                date: stockDate,
+                itemName: item.name,
+                label,
+                addedUnits,
+                cost: totalCost
+            });
+            if (stockHistory.length > 100) stockHistory = stockHistory.slice(0, 100);
+
+            saveData();
+            renderItems();
+            closeModal('stock-modal');
+        }
+
+        function openReportModal() {
+            const today = new Date();
+            document.getElementById('report-date').textContent = today.toLocaleDateString('hi-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            let totalRevenue = 0, totalUnits = 0, totalProfit = 0;
+
+            document.getElementById('report-table-body').innerHTML = items.map(item => {
+                const revenue = getItemTodayRevenue(item);
+                const profit = getItemTodayProfit(item);
+                totalRevenue += revenue;
+                totalUnits += (item.soldToday || 0);
+                totalProfit += profit;
+                return `
+                    <tr class="${item.soldToday > 0 ? 'bg-white' : 'bg-slate-50 text-slate-400'}">
+                        <td class="px-3 py-2.5 font-medium text-slate-800">
+                            <div>${escapeHtml(item.name)}</div>
+                            ${profit > 0 ? `<div class="text-[10px] text-teal-700 font-semibold">लाभ: ₹${profit.toFixed(2)}</div>` : ''}
+                        </td>
+                        <td class="px-2 py-2.5 text-center font-bold ${item.soldToday > 0 ? 'text-emerald-700' : ''}">${item.soldToday}</td>
+                        <td class="px-2 py-2.5 text-right font-semibold">₹${revenue.toFixed(revenue % 1 === 0 ? 0 : 2)}</td>
+                        <td class="px-3 py-2.5 text-right font-bold ${item.stock <= (item.lowLimit ?? 5) ? 'text-rose-600' : 'text-slate-700'}">${escapeHtml(formatShortStock(item))}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('report-total-revenue').textContent = `₹${totalRevenue.toLocaleString('en-IN')}`;
+            document.getElementById('report-total-profit').textContent = `अनुमानित लाभ: ₹${totalProfit.toFixed(2)}`;
+            document.getElementById('report-total-units').textContent = totalUnits;
+
+            // Render Date-wise Stock Added History
+            const histEl = document.getElementById('report-stock-history');
+            const totalAddedCost = stockHistory.reduce((sum, h) => sum + (h.cost || 0), 0);
+            document.getElementById('report-stock-added-total').textContent = `कुल लागत: ₹${totalAddedCost.toFixed(0)}`;
+            if (stockHistory.length === 0) {
+                histEl.innerHTML = '<p class="text-slate-500 text-center py-2">अभी तक कोई नया स्टॉक नहीं जोड़ा गया</p>';
+            } else {
+                histEl.innerHTML = stockHistory.map(h => `
+                    <div class="flex items-center justify-between bg-white rounded-lg px-2.5 py-1.5 border border-amber-100">
+                        <div>
+                            <div class="font-bold text-slate-800">${escapeHtml(h.itemName)} <span class="text-emerald-700">+${escapeHtml(h.label)}</span></div>
+                            <div class="text-[10px] text-slate-500">तारीख: ${escapeHtml(h.date)}</div>
+                        </div>
+                        <div class="font-bold text-tea-800">₹${(h.cost || 0).toFixed((h.cost || 0) % 1 === 0 ? 0 : 2)}</div>
+                    </div>
+                `).join('');
+            }
+            openModal('report-modal');
+        }
+
+        function copyReportForWhatsApp() {
+            const today = new Date().toLocaleDateString('en-IN');
+            let totalRevenue = 0, totalUnits = 0, totalProfit = 0;
+            let lines = ['*Chouhan Tea Stall - दैनिक रिपोर्ट*', `तारीख: ${today}`, '------------------------'];
+            items.forEach(item => {
+                const rev = getItemTodayRevenue(item);
+                const prof = getItemTodayProfit(item);
+                totalRevenue += rev;
+                totalUnits += (item.soldToday || 0);
+                totalProfit += prof;
+                const profText = prof > 0 ? ` | लाभ ₹${prof.toFixed(2)}` : '';
+                lines.push(`• ${item.name}: बिका ${item.soldToday} (₹${rev}${profText}) | बचा: ${formatShortStock(item)}`);
+            });
+            lines.push('------------------------', `*कुल बिके पीस/यूनिट:* ${totalUnits}`, `*कुल बिक्री:* ₹${totalRevenue.toLocaleString('en-IN')}`);
+            if (totalProfit > 0) lines.push(`*अनुमानित लाभ:* ₹${totalProfit.toFixed(2)}`);
+
+            const textarea = document.createElement('textarea');
+            textarea.value = lines.join('\n');
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('रिपोर्ट कॉपी हो गई! WhatsApp पर पेस्ट करें');
+            } catch (err) {
+                showToast('कॉपी करने में समस्या आई', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function downloadReportCSV() {
+            try {
+                const today = new Date().toISOString().slice(0, 10);
+                let csv = '\uFEFFआइटम,यूनिट,बिका आज,बिक्री (₹),लाभ (₹),बचा स्टॉक\n';
+                items.forEach(item => {
+                    const rev = getItemTodayRevenue(item);
+                    const prof = getItemTodayProfit(item);
+                    csv += `"${String(item.name).replace(/"/g, '""')}",${item.unit},${item.soldToday},${rev.toFixed(2)},${prof.toFixed(2)},"${formatShortStock(item)}"\n`;
+                });
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `Chouhan-Tea-Report-${today}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('रिपोर्ट CSV डाउनलोड हो गई!');
+            } catch (err) {
+                showToast('डाउनलोड नहीं हो पाया', 'error');
+            }
+        }
+
+        function backupDataJSON() {
+            try {
+                const today = new Date().toISOString().slice(0, 10);
+                const blob = new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `Chouhan-Tea-Backup-${today}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('डेटा बैकअप डाउनलोड हो गया!');
+            } catch (err) {
+                showToast('बैकअप सेव नहीं हो पाया', 'error');
+            }
+        }
+
+        function restoreDataJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (Array.isArray(parsed)) {
+                        items = parsed.map(normalizeItem);
+                        saveData();
+                        renderItems();
+                        openReportModal();
+                        showToast('बैकअप डेटा सफलतापूर्वक रीस्टोर हो गया!');
+                    } else {
+                        showToast('गलत बैकअप फाइल!', 'error');
+                    }
+                } catch (err) {
+                    showToast('फाइल पढ़ने में समस्या आई', 'error');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function confirmResetDay() {
+            showConfirm('नया दिन शुरू करें?', 'इससे आज की बिक्री (Sold) 0 हो जाएगी, लेकिन आपका बचा हुआ स्टॉक सुरक्षित रहेगा।', () => {
+                items.forEach(item => { item.soldToday = 0; item.soldRevenueToday = 0; item.soldProfitToday = 0; });
+                lastSaleHistory = [];
+                saveData();
+                renderItems();
+                closeModal('report-modal');
+                showToast('नया दिन शुरू हो गया!');
+            });
+        }
+
+        function confirmLoadDefault62Items() {
+            showConfirm('सभी 62 आइटम लोड करें?', 'इससे लिस्ट रीसेट होकर आपके सभी 62 डिफ़ॉल्ट आइटम (सही रेट, लागत और स्टॉक के साथ) वापस लोड हो जाएँगे।', () => {
+                items = DEFAULT_ITEMS.map(normalizeItem);
+                lastSaleHistory = [];
+                saveData();
+                renderItems();
+                closeModal('report-modal');
+                showToast('सभी 62 आइटम लोड हो गए!');
+            });
+        }
+
+        function showConfirm(title, message, onYes) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            confirmCallback = onYes;
+            document.getElementById('confirm-yes-btn').onclick = () => {
+                closeModal('confirm-modal');
+                if (confirmCallback) confirmCallback();
+            };
+            openModal('confirm-modal');
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
